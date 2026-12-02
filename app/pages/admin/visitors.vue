@@ -11,10 +11,22 @@ const { data: a, refresh, pending } = await useFetch('/api/admin/analytics', {
   headers: useRequestHeaders(['cookie']),
 })
 
-// Refresh every minute so "online now" stays current
+// Refresh every 2 minutes so "online now" stays current, but only while the tab is on screen:
+// a tab left open in the background used to run the dashboard queries all night.
 let timer: ReturnType<typeof setInterval> | undefined
-onMounted(() => { timer = setInterval(() => refresh(), 60_000) })
-onBeforeUnmount(() => clearInterval(timer))
+let lastLoad = Date.now()
+const reload = () => { lastLoad = Date.now(); refresh() }
+const onVisible = () => {
+  if (document.visibilityState === 'visible' && Date.now() - lastLoad > 120_000) reload()
+}
+onMounted(() => {
+  timer = setInterval(() => { if (document.visibilityState === 'visible') reload() }, 120_000)
+  document.addEventListener('visibilitychange', onVisible)
+})
+onBeforeUnmount(() => {
+  clearInterval(timer)
+  document.removeEventListener('visibilitychange', onVisible)
+})
 
 const regionNames = computed(() => {
   try { return new Intl.DisplayNames([locale.value], { type: 'region' }) }

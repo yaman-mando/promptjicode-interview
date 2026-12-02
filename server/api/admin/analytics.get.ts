@@ -3,6 +3,11 @@ const RANGES = [1, 7, 30, 90] as const
 
 type Row = Record<string, string | number | null>
 
+// The same answer for a minute per isolate: the page refreshes itself and several tabs may be open,
+// and every load runs 17 queries against D1's daily read allowance.
+const CACHE_MS = 60_000
+const cache = new Map<string, { at: number, body: unknown }>()
+
 export default defineEventHandler(async (event) => {
   await requireAdmin(event)
   const db = useDB(event)
@@ -25,8 +30,11 @@ export default defineEventHandler(async (event) => {
         : scope === 'github'
           ? `site = 'github'`
         : scope === 'services'
-          ? `site = 'main' AND id IN (SELECT session FROM events WHERE type = 'pageview' AND (path LIKE '%/services%' OR path LIKE '%/web'))`
-          : `site = 'main' AND id IN (SELECT session FROM events WHERE type = 'pageview' AND path LIKE '%/yaman%')`
+          ? `site = 'main' AND id IN (SELECT session FROM events WHERE type = 'pageview' AND ts >= ${from} AND (path LIKE '%/services%' OR path LIKE '%/web'))`
+          : `site = 'main' AND id IN (SELECT session FROM events WHERE type = 'pageview' AND ts >= ${from} AND path LIKE '%/yaman%')`
+  const key = `${scope}:${days}`
+  const hit = cache.get(key)
+  if (hit && now - hit.at < CACHE_MS) return hit.body
   const inScope = `session IN (SELECT id FROM sessions WHERE ${S})`
 
   const group = (col: string, limit = 12) =>
@@ -111,7 +119,7 @@ export default defineEventHandler(async (event) => {
     key: String(r.k ?? ''), sessions: n(r.sessions), visitors: n(r.visitors), started: n(r.started), done: n(r.done),
   }))
 
-  return {
+  const body = {
     errors,
     scope,
     clicks: rows(16).map(r => ({ key: String(r.k ?? ''), count: n(r.n), sessions: n(r.sessions) })),
@@ -160,4 +168,6 @@ export default defineEventHandler(async (event) => {
       quizTotal: n(r.quiz_total), quizDone: n(r.quiz_done), attemptId: r.attempt_id as string | null,
     })),
   }
+  if (!errors.length) cache.set(key, { at: now, body })
+  return body
 })
