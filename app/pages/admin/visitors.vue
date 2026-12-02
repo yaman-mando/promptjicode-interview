@@ -82,6 +82,10 @@ useHead({ title: () => `${t('admin.visitors')} · PromptjiCode Interview`, meta:
   <div class="pt-2">
     <AdminNav />
 
+    <!-- A query that failed on the server (its block stays empty) -->
+    <div v-if="a?.errors?.length" class="mb-3 rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs text-red-200" dir="ltr">
+      <p v-for="e in a.errors" :key="e.query">query {{ e.query }}: {{ e.message }}</p>
+    </div>
     <!-- Which site -->
     <div class="mb-3 inline-flex flex-wrap gap-1 rounded-xl bg-white/5 p-1">
       <button

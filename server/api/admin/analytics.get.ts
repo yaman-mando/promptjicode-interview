@@ -35,7 +35,7 @@ export default defineEventHandler(async (event) => {
                        SUM(CASE WHEN quiz_done > 0 THEN 1 ELSE 0 END) AS done
                   FROM sessions WHERE first_ts >= ? AND ${S} GROUP BY k ORDER BY sessions DESC LIMIT ${limit}`).bind(from)
 
-  const res = await db.batch([
+  const stmts = [
     // 0 summary
     db.prepare(`SELECT COUNT(*) AS sessions, COUNT(DISTINCT visitor) AS visitors, SUM(is_new) AS new_visitors,
                        SUM(pageviews) AS pageviews, AVG(last_ts - first_ts) AS avg_ms,
@@ -80,7 +80,15 @@ export default defineEventHandler(async (event) => {
     // 16 clicks (main site: email, WhatsApp, services…)
     db.prepare(`SELECT label AS k, COUNT(*) AS n, COUNT(DISTINCT session) AS sessions FROM events
                  WHERE ts >= ? AND ${inScope} AND type = 'click' GROUP BY label ORDER BY n DESC LIMIT 20`).bind(from),
-  ])
+  ]
+  // Each query on its own: one failing query (a D1 limit, a timeout) leaves its block empty and is
+  // reported, instead of the whole dashboard answering 500.
+  const errors: { query: number, message: string }[] = []
+  const res = await Promise.all(stmts.map((st, i) => st.all().catch((e: Error) => {
+    console.error(`[analytics] query ${i} (${scope}, ${days}d):`, e.message)
+    errors.push({ query: i, message: e.message })
+    return { results: [] }
+  })))
   const rows = (i: number) => (res[i]!.results ?? []) as Row[]
 
   const s = rows(0)[0] ?? {}
@@ -104,6 +112,7 @@ export default defineEventHandler(async (event) => {
   }))
 
   return {
+    errors,
     scope,
     clicks: rows(16).map(r => ({ key: String(r.k ?? ''), count: n(r.n), sessions: n(r.sessions) })),
     days,
