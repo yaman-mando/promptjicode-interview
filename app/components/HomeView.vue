@@ -136,6 +136,8 @@ useHead(() => ({
     </p>
   </section>
 
+  <AppPromo />
+
   <!-- Tracks -->
   <nav class="mb-10 grid gap-3 sm:grid-cols-3" :aria-label="t('tracks.label')">
     <NuxtLink

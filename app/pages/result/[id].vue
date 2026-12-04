@@ -163,6 +163,7 @@ const dateText = computed(() => result.value
       </section>
 
       <ClientOnly><ShareCard class="no-print" :result="result" /></ClientOnly>
+      <AppPromo :share="false" class="mt-8" />
 
       <!-- Open test: by difficulty -->
       <section v-if="result.levels.length" class="mt-8">

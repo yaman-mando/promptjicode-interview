@@ -244,7 +244,11 @@
       "qr_print": "QR notice: print",
       "source": "Ministry source link",
       "btn": "Button",
-      "link": "Link"
+      "link": "Link",
+      "pwa_ios": "“Install app” on iPhone (how-to)",
+      "share_native": "Share the site",
+      "share_copy": "Copy the site link",
+      "share_whatsapp": "Share the site on WhatsApp"
     }
   },
   "mainSite": "PromptjiCode home",
@@ -436,5 +440,21 @@
   "howto": {
     "title": "How does the test work?",
     "desc": "One minute through the steps: from picking a track to reading your result and the explanation for each question."
+  },
+  "promo": {
+    "installTitle": "Practice from your home screen",
+    "installText": "Install the site as an app on your phone, so a new test is one tap away.",
+    "later": "Later",
+    "shareTitle": "Know someone with an interview coming up?",
+    "shareSub": "Share the site with your friends so they can practice for free.",
+    "share": "Share the link",
+    "copy": "Copy the link",
+    "copied": "Copied ✓",
+    "shareText": "Free developer interview questions (Frontend, Backend, Full-stack) with an explanation for every answer. Try it:",
+    "iosTitle": "Install the app on iPhone",
+    "ios1": "Tap the Share button at the bottom of Safari",
+    "ios2": "Choose “Add to Home Screen”",
+    "ios3": "Tap “Add”, and the app is on your home screen",
+    "gotIt": "Got it"
   }
 }

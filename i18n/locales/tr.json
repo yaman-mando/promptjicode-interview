@@ -244,7 +244,11 @@
       "qr_print": "QR yazısı: yazdır",
       "source": "Bakanlık kaynak bağlantısı",
       "btn": "Buton",
-      "link": "Bağlantı"
+      "link": "Bağlantı",
+      "pwa_ios": "iPhone'da “Uygulamayı yükle” (anlatım)",
+      "share_native": "Siteyi paylaş",
+      "share_copy": "Site bağlantısını kopyala",
+      "share_whatsapp": "Siteyi WhatsApp'ta paylaş"
     }
   },
   "mainSite": "Ana sayfa",
@@ -436,5 +440,21 @@
   "howto": {
     "title": "Test nasıl çalışır?",
     "desc": "Adımlar bir dakikada: alan seçiminden sonucunu ve her sorunun açıklamasını okumaya kadar."
+  },
+  "promo": {
+    "installTitle": "Ana ekranından pratik yap",
+    "installText": "Siteyi telefonuna uygulama olarak yükle, yeni bir test tek dokunuşla açılsın.",
+    "later": "Sonra",
+    "shareTitle": "Mülakatı olan birini tanıyor musun?",
+    "shareSub": "Siteyi arkadaşlarınla paylaş, ücretsiz pratik yapsınlar.",
+    "share": "Bağlantıyı paylaş",
+    "copy": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı ✓",
+    "shareText": "Yazılımcılar için ücretsiz mülakat soruları (Frontend, Backend, Full-stack), her cevabın açıklamasıyla. Dene:",
+    "iosTitle": "Uygulamayı iPhone'a yükle",
+    "ios1": "Safari'nin altındaki Paylaş düğmesine dokun",
+    "ios2": "“Ana Ekrana Ekle”yi seç",
+    "ios3": "“Ekle”ye dokun, uygulama ana ekranında",
+    "gotIt": "Anladım"
   }
 }
