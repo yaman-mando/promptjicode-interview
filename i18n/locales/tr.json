@@ -249,7 +249,8 @@
       "share_native": "Siteyi paylaş",
       "share_copy": "Site bağlantısını kopyala",
       "share_whatsapp": "Siteyi WhatsApp'ta paylaş"
-    }
+    },
+    "refresh": "Yenile"
   },
   "mainSite": "Ana sayfa",
   "pwa": {

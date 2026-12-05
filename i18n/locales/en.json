@@ -249,7 +249,8 @@
       "share_native": "Share the site",
       "share_copy": "Copy the site link",
       "share_whatsapp": "Share the site on WhatsApp"
-    }
+    },
+    "refresh": "Refresh"
   },
   "mainSite": "PromptjiCode home",
   "pwa": {

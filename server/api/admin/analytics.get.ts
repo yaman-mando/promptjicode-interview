@@ -3,9 +3,9 @@ const RANGES = [1, 7, 30, 90] as const
 
 type Row = Record<string, string | number | null>
 
-// The same answer for a minute per isolate: the page refreshes itself and several tabs may be open,
-// and every load runs 17 queries against D1's daily read allowance.
-const CACHE_MS = 60_000
+// The same answer for 5 minutes per isolate: several tabs may be open, and every load runs 17 queries
+// against D1's daily read allowance (tabs left open used it all up on 4 Dec 2026).
+const CACHE_MS = 5 * 60_000
 const cache = new Map<string, { at: number, body: unknown }>()
 
 export default defineEventHandler(async (event) => {
@@ -35,7 +35,9 @@ export default defineEventHandler(async (event) => {
   const key = `${scope}:${days}`
   const hit = cache.get(key)
   if (hit && now - hit.at < CACHE_MS) return hit.body
-  const inScope = `session IN (SELECT id FROM sessions WHERE ${S})`
+  // Only sessions active in the range (a session with events since `from` was active since then).
+  // Uses idx_sessions_site_last instead of reading every session the site ever had.
+  const inScope = `session IN (SELECT id FROM sessions WHERE last_ts >= ${from} AND ${S})`
 
   const group = (col: string, limit = 12) =>
     db.prepare(`SELECT COALESCE(${col}, '') AS k, COUNT(*) AS sessions, COUNT(DISTINCT visitor) AS visitors,

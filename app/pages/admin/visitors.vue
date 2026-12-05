@@ -11,22 +11,9 @@ const { data: a, refresh, pending } = await useFetch('/api/admin/analytics', {
   headers: useRequestHeaders(['cookie']),
 })
 
-// Refresh every 2 minutes so "online now" stays current, but only while the tab is on screen:
-// a tab left open in the background used to run the dashboard queries all night.
-let timer: ReturnType<typeof setInterval> | undefined
-let lastLoad = Date.now()
-const reload = () => { lastLoad = Date.now(); refresh() }
-const onVisible = () => {
-  if (document.visibilityState === 'visible' && Date.now() - lastLoad > 120_000) reload()
-}
-onMounted(() => {
-  timer = setInterval(() => { if (document.visibilityState === 'visible') reload() }, 120_000)
-  document.addEventListener('visibilitychange', onVisible)
-})
-onBeforeUnmount(() => {
-  clearInterval(timer)
-  document.removeEventListener('visibilitychange', onVisible)
-})
+// No automatic reload: every load runs 17 queries, and tabs left open all day used up
+// D1's daily read allowance (5 million rows, 4 Dec 2026). Press the button to refresh.
+const reload = () => refresh()
 
 const regionNames = computed(() => {
   try { return new Intl.DisplayNames([locale.value], { type: 'region' }) }
@@ -115,7 +102,14 @@ useHead({ title: () => `${t('admin.visitors')} · PromptjiCode Interview`, meta:
         :class="days === d ? 'bg-caramel text-ink' : 'bg-white/5 text-sand hover:text-cream'"
         @click="days = d"
       >{{ d === 1 ? t('admin.today') : t('admin.lastDays', { n: d }) }}</button>
-      <span v-if="a" class="ms-auto flex items-center gap-2 text-sm text-sand">
+      <button
+        type="button" class="ms-auto inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-3 py-1.5 text-sm font-semibold text-sand transition hover:text-cream disabled:opacity-50"
+        :disabled="pending" @click="reload"
+      >
+        <svg viewBox="0 0 24 24" class="size-4" :class="{ 'animate-spin': pending }" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5" /></svg>
+        {{ t('admin.refresh') }}
+      </button>
+      <span v-if="a" class="flex items-center gap-2 text-sm text-sand">
         <span class="relative flex size-2.5"><span v-if="a.summary.online" class="absolute inline-flex size-full animate-ping rounded-full bg-good opacity-60" /><span class="relative inline-flex size-2.5 rounded-full" :class="a.summary.online ? 'bg-good' : 'bg-white/30'" /></span>
         {{ t('admin.onlineNow', { n: a.summary.online }) }}
       </span>
