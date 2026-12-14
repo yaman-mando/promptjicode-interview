@@ -253,6 +253,7 @@ const madeTitle = computed(() => made.value && (made.value.title || t('challenge
           {{ making ? t('challenge.making') : t('challenge.make') }}
         </button>
       </form>
+      <ShareSite class="mt-6" />
     </template>
   </div>
 </template>

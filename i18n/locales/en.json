@@ -252,9 +252,26 @@
       "challenge_make": "Make a challenge",
       "challenge_join": "Join a challenge",
       "challenge_share": "Share a challenge",
-      "challenge_cta": "“Challenge friends”"
+      "challenge_cta": "“Challenge friends”",
+      "challenge_qr": "Challenge QR code",
+      "challenge_copy": "Copy challenge link",
+      "challenge_whatsapp": "Challenge on WhatsApp",
+      "challenge_setup": "“Challenge” from setup",
+      "share_box": "“Share the site” box"
     },
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "challenges": "Challenges",
+    "chMade": "Challenges made",
+    "chWeek": "{n} in the last 7 days",
+    "chOpen": "Open now",
+    "chJoined": "Players started",
+    "chPerChallenge": "{n} per challenge",
+    "chDone": "Finished",
+    "chScores": "Scores",
+    "chHidden": "Names hidden by hosts",
+    "chRecent": "Latest challenges",
+    "chStarted": "started",
+    "chFinished": "finished"
   },
   "mainSite": "PromptjiCode home",
   "pwa": {
@@ -460,7 +477,10 @@
     "ios1": "Tap the Share button at the bottom of Safari",
     "ios2": "Choose “Add to Home Screen”",
     "ios3": "Tap “Add”, and the app is on your home screen",
-    "gotIt": "Got it"
+    "gotIt": "Got it",
+    "boxTitle": "Share the site so more people benefit",
+    "boxText": "Know a developer preparing for an interview, or a student learning to code? Send them the site. The tests are free, with no sign-up.",
+    "shareSite": "Share the site"
   },
   "challenge": {
     "nav": "Challenge friends",
@@ -557,6 +577,9 @@
     "ctaButton": "Make a challenge",
     "setupLink": "or challenge your friends with this test",
     "seoTitle": "Challenge your friends on interview questions",
-    "seoDesc": "Make a free challenge with Frontend, Backend and Full-stack interview questions, send it to your friends and watch the live ranking."
+    "seoDesc": "Make a free challenge with Frontend, Backend and Full-stack interview questions, send it to your friends and watch the live ranking.",
+    "qr": "QR code",
+    "qrNote": "Show it on screen and everyone scans it with their phone camera to join.",
+    "qrSave": "Save image"
   }
 }

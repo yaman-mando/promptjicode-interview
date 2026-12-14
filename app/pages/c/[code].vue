@@ -189,6 +189,7 @@ const refreshing = computed(() => loadStatus.value === 'pending')
           </li>
         </ol>
       </section>
+      <ShareSite class="mt-4" />
     </template>
   </div>
 </template>

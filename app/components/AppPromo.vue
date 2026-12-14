@@ -4,7 +4,7 @@
  * Android/Chrome installs through the browser prompt; iPhone gets a short how-to sheet,
  * since Safari can't be asked to install from a page.
  */
-const props = withDefaults(defineProps<{ share?: boolean }>(), { share: true })
+const props = withDefaults(defineProps<{ share?: boolean }>(), { share: false })
 const { t, locale } = useI18n()
 const { canPrompt, showIosHint, install } = usePwa()
 const { $track } = useNuxtApp()

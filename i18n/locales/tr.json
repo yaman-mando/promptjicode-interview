@@ -252,9 +252,26 @@
       "challenge_make": "Yarışma oluşturma",
       "challenge_join": "Yarışmaya katılma",
       "challenge_share": "Yarışma paylaşma",
-      "challenge_cta": "“Meydan oku”"
+      "challenge_cta": "“Meydan oku”",
+      "challenge_qr": "Yarışma QR kodu",
+      "challenge_copy": "Yarışma bağlantısını kopyalama",
+      "challenge_whatsapp": "Yarışmayı WhatsApp'ta paylaşma",
+      "challenge_setup": "Kurulumdan “meydan oku”",
+      "share_box": "“Siteyi paylaş” kutusu"
     },
-    "refresh": "Yenile"
+    "refresh": "Yenile",
+    "challenges": "Yarışmalar",
+    "chMade": "Oluşturulan yarışma",
+    "chWeek": "son 7 günde {n}",
+    "chOpen": "Şu an açık",
+    "chJoined": "Başlayan katılımcı",
+    "chPerChallenge": "yarışma başına {n}",
+    "chDone": "Bitiren",
+    "chScores": "Sonuçlar",
+    "chHidden": "Oluşturanların gizlediği adlar",
+    "chRecent": "Son yarışmalar",
+    "chStarted": "başladı",
+    "chFinished": "bitirdi"
   },
   "mainSite": "Ana sayfa",
   "pwa": {
@@ -460,7 +477,10 @@
     "ios1": "Safari'nin altındaki Paylaş düğmesine dokun",
     "ios2": "“Ana Ekrana Ekle”yi seç",
     "ios3": "“Ekle”ye dokun, uygulama ana ekranında",
-    "gotIt": "Anladım"
+    "gotIt": "Anladım",
+    "boxTitle": "Siteyi paylaş, herkes faydalansın",
+    "boxText": "Mülakata hazırlanan bir yazılımcı ya da kod öğrenen bir öğrenci tanıyor musun? Siteyi ona gönder; testler ücretsiz ve üyeliksiz.",
+    "shareSite": "Siteyi paylaş"
   },
   "challenge": {
     "nav": "Arkadaşlarına meydan oku",
@@ -557,6 +577,9 @@
     "ctaButton": "Yarışma oluştur",
     "setupLink": "ya da bu testle arkadaşlarına meydan oku",
     "seoTitle": "Mülakat sorularında arkadaşlarına meydan oku",
-    "seoDesc": "Frontend, Backend ve Full-stack mülakat sorularıyla ücretsiz bir yarışma oluştur, arkadaşlarına gönder ve sıralamayı anında izle."
+    "seoDesc": "Frontend, Backend ve Full-stack mülakat sorularıyla ücretsiz bir yarışma oluştur, arkadaşlarına gönder ve sıralamayı anında izle.",
+    "qr": "QR kod",
+    "qrNote": "Ekranda göster, herkes telefon kamerasıyla okutup katılsın.",
+    "qrSave": "Görseli kaydet"
   }
 }

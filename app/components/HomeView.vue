@@ -203,6 +203,7 @@ useHead(() => ({
       </NuxtLink>
 
       <ChallengeCta home class="mt-12" />
+      <ShareSite class="mt-4" />
 
       <!-- How it works (the video is recorded in Arabic) -->
       <section v-if="locale === 'ar'" id="how" class="mt-12 grid items-center gap-6 sm:grid-cols-[1fr_auto]">

@@ -172,6 +172,7 @@ const dateText = computed(() => result.value
       <ClientOnly><ShareCard class="no-print" :result="result" /></ClientOnly>
       <AppPromo :share="false" class="mt-8" />
       <ChallengeCta class="mt-8" :track="result.track" :level="result.level" />
+      <ShareSite class="mt-4" />
 
       <!-- Open test: by difficulty -->
       <section v-if="result.levels.length" class="mt-8">

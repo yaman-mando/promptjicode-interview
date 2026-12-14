@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ChallengeView } from '#shared/challenge'
+import { renderSVG } from 'uqr'
 
 /** Invite friends to a challenge: the phone's share sheet, WhatsApp, or copy, with the code shown big. */
 const props = defineProps<{ view: Pick<ChallengeView, 'code' | 'title' | 'host' | 'track' | 'level' | 'count' | 'minutes' | 'opensAt' | 'closesAt'> }>()
@@ -27,7 +28,7 @@ const copied = ref(false)
 async function copy() {
   $track('click', { label: 'challenge:copy' })
   try {
-    await navigator.clipboard.writeText(text.value)
+    await navigator.clipboard.writeText(url.value)
     copied.value = true
     setTimeout(() => { copied.value = false }, 2000)
   }
@@ -37,6 +38,35 @@ async function share() {
   $track('click', { label: 'challenge:share' })
   try { await navigator.share({ title: title.value, text: text.value }) }
   catch { /* closed */ }
+}
+// QR code of the link, for a room: one screen, everyone scans it
+const qrOpen = ref(false)
+const qr = computed(() => renderSVG(url.value, { ecc: 'M', border: 2, whiteColor: '#ffffff', blackColor: '#120c09' }))
+function toggleQr() {
+  qrOpen.value = !qrOpen.value
+  if (qrOpen.value) $track('click', { label: 'challenge:qr' })
+}
+/** Saves the QR as a PNG (phones keep images, not SVG files) */
+function saveQr() {
+  const img = new Image()
+  const src = URL.createObjectURL(new Blob([qr.value], { type: 'image/svg+xml' }))
+  img.onload = () => {
+    const c = document.createElement('canvas')
+    c.width = c.height = 1024
+    const g = c.getContext('2d')!
+    g.imageSmoothingEnabled = false
+    g.drawImage(img, 0, 0, 1024, 1024)
+    URL.revokeObjectURL(src)
+    c.toBlob((b) => {
+      if (!b) return
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(b)
+      a.download = `challenge-${props.view.code}.png`
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    }, 'image/png')
+  }
+  img.src = src
 }
 const wa = computed(() => `https://wa.me/?text=${encodeURIComponent(text.value)}`)
 </script>
@@ -60,6 +90,17 @@ const wa = computed(() => `https://wa.me/?text=${encodeURIComponent(text.value)}
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
         {{ copied ? t('challenge.copied') : t('challenge.copy') }}
       </button>
+      <button type="button" class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 font-bold text-cream transition hover:bg-white/10" :aria-expanded="qrOpen" @click="toggleQr">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" /></svg>
+        {{ t('challenge.qr') }}
+      </button>
+    </div>
+    <div v-if="qrOpen" class="mt-3 grid justify-items-center gap-3 rounded-2xl bg-white/[0.04] p-4">
+      <!-- eslint-disable-next-line vue/no-v-html -- SVG made here from our own link -->
+      <div class="w-full max-w-[16rem] overflow-hidden rounded-2xl bg-white p-2 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" role="img" :aria-label="t('challenge.qr')" v-html="qr" />
+      <p class="text-center text-sm text-sand">{{ t('challenge.qrNote') }}</p>
+      <p class="font-mono text-xs text-sand/80" dir="ltr">{{ url.replace('https://', '') }}</p>
+      <button type="button" class="rounded-lg border border-white/15 px-4 py-2 text-sm font-bold text-cream transition hover:bg-white/10" @click="saveQr">{{ t('challenge.qrSave') }}</button>
     </div>
   </div>
 </template>
