@@ -114,6 +114,13 @@ const dateText = computed(() => result.value
         <p class="mt-1 text-sm">{{ dateText }}</p>
       </div>
 
+      <!-- Part of a friend challenge: back to its ranking -->
+      <NuxtLink v-if="result.challenge" :to="localePath(`/c/${result.challenge}`)" class="no-print mb-4 flex items-center gap-3 rounded-2xl border border-caramel/40 bg-caramel/10 px-4 py-3 transition hover:bg-caramel/15">
+        <svg viewBox="0 0 24 24" class="size-6 shrink-0 text-caramel" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></svg>
+        <span class="min-w-0 flex-1 font-bold">{{ t('challenge.resultBanner') }}</span>
+        <span class="shrink-0 rounded-lg bg-caramel px-3 py-1.5 text-sm font-bold text-ink">{{ t('challenge.resultBoard') }}</span>
+      </NuxtLink>
+
       <!-- Score -->
       <section class="rounded-3xl border border-white/10 bg-white/[0.03] p-6 text-center sm:p-8">
         <p class="mb-5 text-sm font-semibold text-sand">
@@ -164,6 +171,7 @@ const dateText = computed(() => result.value
 
       <ClientOnly><ShareCard class="no-print" :result="result" /></ClientOnly>
       <AppPromo :share="false" class="mt-8" />
+      <ChallengeCta class="mt-8" :track="result.track" :level="result.level" />
 
       <!-- Open test: by difficulty -->
       <section v-if="result.levels.length" class="mt-8">

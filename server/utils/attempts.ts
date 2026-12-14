@@ -17,6 +17,7 @@ export interface NewAttempt {
   topics: string[] | null
   estimate: Level | null
   name?: string | null
+  challengeId?: string | null
 }
 
 /** Trim, drop control characters and angle brackets, max 40 characters. Empty → null. */
@@ -34,12 +35,12 @@ export async function saveAttempt(event: H3Event, a: NewAttempt): Promise<{ id: 
 
   const id = crypto.randomUUID().replace(/-/g, '').slice(0, 12)
   await db.prepare(
-    `INSERT INTO attempts (id, mode, level, locale, score, total, ratio, duration_ms, question_ids, answers, token, created_at, time_limit, topics, estimate, name, track)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO attempts (id, mode, level, locale, score, total, ratio, duration_ms, question_ids, answers, token, created_at, time_limit, topics, estimate, name, track, challenge_id)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   ).bind(
     id, a.mode, a.level, a.locale, a.score, a.total, a.ratio, a.durationMs,
     JSON.stringify(a.ids), JSON.stringify(a.answers), a.token, Date.now(),
-    a.timeLimit, a.topics ? JSON.stringify(a.topics) : null, a.estimate, a.name ?? null, a.track,
+    a.timeLimit, a.topics ? JSON.stringify(a.topics) : null, a.estimate, a.name ?? null, a.track, a.challengeId ?? null,
   ).run()
   return { id }
 }

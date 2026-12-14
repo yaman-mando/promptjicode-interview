@@ -83,7 +83,7 @@ export async function toPublicShuffled(event: H3Event, testSeed: string | number
   return toPublic(q, locale, await optionOrder(event, testSeed, q))
 }
 
-function shuffle<T>(list: T[]): T[] {
+export function shuffle<T>(list: T[]): T[] {
   for (let i = list.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
     ;[list[i], list[j]] = [list[j]!, list[i]!]
@@ -189,10 +189,14 @@ export interface TestSeal {
   timeLimit: number
   startedAt: number
   ids: string[]
+  /** A friend challenge: its code and this player's entry, sealed with the test */
+  challenge?: string
+  player?: string
 }
 
 function tokenPayload(t: TestSeal) {
-  return `${t.track}|${t.mode}|${t.level}|${t.timeLimit}|${t.startedAt}|${t.ids.join(',')}`
+  const base = `${t.track}|${t.mode}|${t.level}|${t.timeLimit}|${t.startedAt}|${t.ids.join(',')}`
+  return t.challenge ? `${base}|c:${t.challenge}|p:${t.player ?? ''}` : base
 }
 
 async function sign(event: H3Event, payload: string) {

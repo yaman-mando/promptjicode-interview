@@ -45,6 +45,11 @@ const homeUrl = computed(() => `https://promptjicode.com${locale.value === 'ar' 
         </div>
       </div>
     </ClientOnly>
+    <NuxtLink :to="localePath('/challenge')" class="flex items-center gap-1.5 rounded-xl px-2 py-1.5 text-sm font-semibold text-cream transition hover:bg-white/5 sm:px-2.5" :title="t('challenge.nav')">
+      <svg viewBox="0 0 24 24" class="size-4 text-caramel" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></svg>
+      <span class="hidden sm:inline">{{ t('challenge.nav') }}</span>
+      <span class="sr-only sm:hidden">{{ t('challenge.nav') }}</span>
+    </NuxtLink>
     <a :href="homeUrl" class="flex items-center gap-1.5 rounded-xl px-2 py-1.5 text-sm sm:px-2.5 font-semibold text-sand transition hover:bg-white/5 hover:text-cream" :title="t('mainSite')">
       <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M10 21v-6h4v6" /></svg>
       <span class="hidden sm:inline">{{ t('mainSite') }}</span>

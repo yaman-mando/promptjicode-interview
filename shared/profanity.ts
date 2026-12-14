@@ -69,3 +69,6 @@ export function findProfanity(text: string): string[] {
 }
 
 export const hasProfanity = (text: string) => findProfanity(text).length > 0
+
+/** For names and titles that may be empty */
+export const isRude = (text: string | null | undefined) => !!text && hasProfanity(text)

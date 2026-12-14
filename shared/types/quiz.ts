@@ -106,6 +106,9 @@ export interface SubmitBody {
   answers: (number | null)[]
   /** optional, shown on the result */
   name?: string
+  /** A friend challenge run: the challenge code and this player's entry */
+  challenge?: string
+  player?: string
 }
 
 /** Open test: the state travels with the browser, signed by the server. */
@@ -181,4 +184,6 @@ export interface ResultResponse {
   /** open tests: how the user did at each level */
   levels: LevelScore[]
   review: ReviewItem[]
+  /** Code of the friend challenge this test was part of */
+  challenge: string | null
 }

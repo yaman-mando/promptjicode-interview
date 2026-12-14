@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { Level, LevelsInfo, Locale, OpenStep, PublicQuestion, StartResponse, SubmitBody, Topic, Track } from '#shared/types/quiz'
+import type { ChallengeRun } from '#shared/challenge'
+import { CODE_RE, RUN_KEY } from '#shared/challenge'
 import { LEVELS, MAX_TIME_LIMIT_MIN, OPEN_TEST_LENGTH, QUESTION_COUNTS, TIME_PRESETS, TRACKS, TRACK_LIST, isTrack, trackTopics } from '#shared/types/quiz'
 
 // A new key per URL, so switching level or topics builds a fresh page
@@ -163,6 +165,32 @@ async function onTimeUp() {
   else await submit()
 }
 
+// ── Friend challenge: the join page (/c/<code>) already started the test and left it on the device ──
+type SavedRun = ChallengeRun & { test: StartResponse, answers?: (number | null)[] }
+const challengeCode = typeof route.query.challenge === 'string' && CODE_RE.test(route.query.challenge) ? route.query.challenge : null
+let run: SavedRun | null = null
+function saveRun() {
+  if (!run) return
+  try { localStorage.setItem(RUN_KEY, JSON.stringify({ ...run, answers: answers.value })) } catch { /* private mode */ }
+}
+onMounted(() => {
+  if (!challengeCode) return
+  try { run = JSON.parse(localStorage.getItem(RUN_KEY) ?? 'null') } catch { run = null }
+  if (!run || run.code !== challengeCode || run.deadline <= Date.now() - 20_000) {
+    run = null
+    navigateTo(localePath(`/c/${challengeCode}`), { replace: true })
+    return
+  }
+  test.value = run.test
+  answers.value = run.answers?.length === run.test.questions.length ? run.answers : run.test.questions.map(() => null)
+  name.value = ''
+  index.value = 0
+  maxIndex.value = Math.max(0, answers.value.findLastIndex(a => a !== null))
+  phase.value = 'test'
+  startTimer(Math.max(1, Math.ceil((run.deadline - Date.now()) / 1000)))
+  $track('quiz_start', { level: trackLevel, total: total.value })
+})
+
 async function start() {
   starting.value = true
   loadError.value = false
@@ -213,6 +241,7 @@ function choose(i: number) {
   const first = chosen.value === null
   if (isOpen) openChosen.value = i
   else answers.value[index.value] = i
+  saveRun()
   if (first) $track('quiz_progress', { level: trackLevel, answered: answeredCount(), total: total.value })
 }
 
@@ -241,6 +270,10 @@ function skip() {
 async function finished(id: string) {
   done = true
   clearInterval(ticker)
+  if (run) {
+    try { localStorage.removeItem(RUN_KEY) } catch { /* private mode */ }
+    rememberChallenge({ code: run.code, attempt: id })
+  }
   $track('quiz_done', { level: trackLevel, attemptId: id, answered: answeredCount(), total: total.value })
   await navigateTo(localePath(`/result/${id}`))
 }
@@ -261,6 +294,7 @@ async function submit() {
       questionIds: test.value.questions.map(x => x.id),
       answers: answers.value,
       name: cleanName(),
+      ...(run ? { challenge: run.code, player: run.player } : {}),
     }
     const { id } = await $fetch<{ id: string }>('/api/quiz/submit', { method: 'POST', body })
     await finished(id)
@@ -364,7 +398,7 @@ const segBtn = (on: boolean) => on
 <template>
   <div class="pt-4">
     <!-- ── Setup ── -->
-    <section v-if="phase === 'setup'" class="setup-in mx-auto max-w-2xl">
+    <section v-if="phase === 'setup' && !challengeCode" class="setup-in mx-auto max-w-2xl">
       <NuxtLink :to="localePath('/')" class="mb-5 inline-flex items-center gap-1.5 rounded-lg py-1 text-sm font-semibold text-sand transition hover:text-cream">
         <svg viewBox="0 0 24 24" class="size-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6" /></svg>
         {{ t('nav.backToTests') }}
@@ -499,6 +533,12 @@ const segBtn = (on: boolean) => on
         </div>
         <p v-if="loadError" class="text-center text-sm text-bad" role="alert">{{ loadError === 'limit' ? t('quiz.limited') : t('quiz.error') }}</p>
       </div>
+      <p v-if="!isOpen" class="mt-4 text-center text-sm">
+        <NuxtLink :to="localePath({ path: '/challenge', query: { track, level, count } })" class="inline-flex items-center gap-1.5 font-semibold text-caramel hover:underline" @click="$track('click', { label: 'challenge:setup' })">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" /><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></svg>
+          {{ t('challenge.setupLink') }}
+        </NuxtLink>
+      </p>
     </section>
 
     <!-- ── Test ── -->

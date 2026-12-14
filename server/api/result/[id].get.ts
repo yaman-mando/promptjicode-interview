@@ -19,6 +19,7 @@ interface AttemptRow {
   question_ids: string
   answers: string
   created_at: number
+  challenge_id: string | null
 }
 
 export default defineEventHandler(async (event): Promise<ResultResponse> => {
@@ -91,5 +92,6 @@ export default defineEventHandler(async (event): Promise<ResultResponse> => {
     topics: [...topicMap.values()].sort((a, b) => a.correct / a.total - b.correct / b.total),
     levels: isOpen ? LEVELS.flatMap(l => levelMap.get(l) ?? []) : [],
     review,
+    challenge: row.challenge_id ?? null,
   }
 })

@@ -1,3 +1,4 @@
+import { CODE_RE } from '#shared/challenge'
 import { isTrack } from '#shared/types/quiz'
 import type { SubmitBody } from '#shared/types/quiz'
 
@@ -17,7 +18,10 @@ export default defineEventHandler(async (event) => {
   if (body.startedAt > now || now - body.startedAt > MAX_TEST_AGE_MS) {
     throw createError({ statusCode: 400, statusMessage: 'Test expired' })
   }
-  const seal = { track: body.track, mode: body.mode, level: body.level, timeLimit: body.timeLimit, startedAt: body.startedAt, ids: body.questionIds }
+  // A challenge run seals its code and the player's entry into the token too
+  const challenge = typeof body.challenge === 'string' && CODE_RE.test(body.challenge) ? body.challenge : undefined
+  const player = challenge && typeof body.player === 'string' && /^[a-f0-9]{12}$/.test(body.player) ? body.player : undefined
+  const seal = { track: body.track, mode: body.mode, level: body.level, timeLimit: body.timeLimit, startedAt: body.startedAt, ids: body.questionIds, challenge, player }
   if (!(await verifyTest(event, seal, body.token))) {
     throw createError({ statusCode: 403, statusMessage: 'Invalid test token' })
   }
@@ -36,7 +40,15 @@ export default defineEventHandler(async (event) => {
   }))
 
   const total = body.questionIds.length
-  return saveAttempt(event, {
+  const durationMs = now - body.startedAt
+  let name = cleanName(body.name)
+  const db = useDB(event)
+  type Entry = { name: string, deadline: number, submitted_at: number | null }
+  const entry = challenge && player
+    ? await db.prepare('SELECT name, deadline, submitted_at FROM challenge_players WHERE id = ? AND challenge_id = ?').bind(player, challenge).first<Entry>()
+    : null
+  if (entry) name = entry.name
+  const saved = await saveAttempt(event, {
     track: body.track,
     mode: body.mode,
     level: body.level,
@@ -44,13 +56,22 @@ export default defineEventHandler(async (event) => {
     score,
     total,
     ratio: score / total,
-    durationMs: now - body.startedAt,
+    durationMs,
     ids: body.questionIds,
     answers,
     token: body.token,
     timeLimit: body.timeLimit,
     topics: body.mode === 'custom' ? [...topics] : null,
     estimate: null,
-    name: cleanName(body.name),
+    name,
+    challengeId: entry ? challenge : null,
   })
+  // On the board only if handed in on time (20 seconds' grace for the network) and only once
+  if (entry && !entry.submitted_at && now <= entry.deadline + 20_000) {
+    await db.prepare(`UPDATE challenge_players SET submitted_at = ?, score = ?, total = ?, duration_ms = ?, attempt_id = ?
+                      WHERE id = ? AND challenge_id = ? AND submitted_at IS NULL`)
+      .bind(now, score, total, durationMs, saved.id, player, challenge).run()
+    forgetView(challenge!)
+  }
+  return { ...saved, challenge: entry ? challenge : undefined }
 })

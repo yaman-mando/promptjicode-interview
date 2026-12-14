@@ -56,3 +56,32 @@ export async function limitQuestions(event: H3Event, n: number) {
   setResponseHeader(event, 'Retry-After', String(retryAfter))
   throw createError({ statusCode: 429, statusMessage: 'Too many tests', data: { reason: 'rate_limited', retryAfter } })
 }
+
+/**
+ * A plain hourly cap for one kind of action from one device (making a challenge, joining one,
+ * looking up a personal code). Same table and device key as limitQuestions.
+ */
+export async function limitAction(event: H3Event, kind: string, perHour: number) {
+  if (await isAdmin(event)) return
+  const ip = getRequestHeader(event, 'cf-connecting-ip')
+  if (!ip) return // local dev
+  const now = Date.now()
+  const hour = Math.floor(now / HOUR)
+  const { quizSecret } = useRuntimeConfig(event)
+  const key = (await hmac(quizSecret, `rate|${Math.floor(now / DAY)}|${ip}`)).slice(0, 24)
+  let n = 0
+  try {
+    const row = await useDB(event).prepare(`INSERT INTO rate_limits (key, bucket, count, expires) VALUES (?, ?, 1, ?)
+      ON CONFLICT (key, bucket) DO UPDATE SET count = count + 1 RETURNING count`)
+      .bind(key, `${kind}:${hour}`, (hour + 2) * HOUR).first<{ count: number }>()
+    n = row?.count ?? 0
+  }
+  catch (e) {
+    console.error('[limit]', e)
+    return
+  }
+  if (n <= perHour) return
+  const retryAfter = Math.ceil(((hour + 1) * HOUR - now) / 1000)
+  setResponseHeader(event, 'Retry-After', String(retryAfter))
+  throw createError({ statusCode: 429, statusMessage: 'Too many', data: { reason: 'rate_limited', retryAfter } })
+}
