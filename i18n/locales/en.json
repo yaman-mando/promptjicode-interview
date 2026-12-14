@@ -315,12 +315,36 @@
         "a": "When you finish, your score is ranked against everyone who took the same track and level (or the same track’s open test), and you see what percentage of them you did better than. It shows once there are enough results."
       },
       {
+        "q": "Will I get the same questions again?",
+        "a": "We try not to: your browser remembers the questions you've seen, so you get new ones before any question repeats. The order of the options also changes in every test."
+      },
+      {
+        "q": "What happens when the time runs out?",
+        "a": "If you set a time limit, a timer shows at the top of the test. It turns red with a sound in the last minute (you can mute it). When time is up, the test is handed in with the answers you chose."
+      },
+      {
         "q": "Can I share or print my result?",
         "a": "Yes. The result page has a ready-made image for LinkedIn, WhatsApp and more, and a button to print your result with the full review. You can type your name before the test to show on it; that is optional."
       },
       {
+        "q": "What is “Challenge friends”?",
+        "a": "A challenge you make in a minute: pick the track, level, number of questions, time and start time, then send the link, the challenge code or a QR code to your friends or team. Everyone answers the same questions (each in a different order), and the ranking shows live, by score and then speed. Free, with no sign-up."
+      },
+      {
+        "q": "How do I join a challenge, and can I play more than once?",
+        "a": "Open the challenge link or type its code on the “Challenge friends” page, then type your name and start. Each device gets one go per challenge, and you get a personal code to reach your result from any device. The person who made the challenge can hide any rude name from the ranking."
+      },
+      {
         "q": "I found a mistake in a question. What should I do?",
         "a": "Press \"Report a mistake\" under the question, during the test or in the result review, pick the type of problem and add a note. We review every report and fix the question."
+      },
+      {
+        "q": "Can I install the site as an app?",
+        "a": "Yes. On Android and Chrome, tap “Install app”. On iPhone, open the site in Safari, tap Share, then “Add to Home Screen”. It then opens with one tap from your home screen."
+      },
+      {
+        "q": "What data do you keep about me?",
+        "a": "No account, no email, and we don't store IP addresses. We keep your test result and answers so the result page works, and your name only if you type one. Challenges and their players are deleted 30 days after they close."
       },
       {
         "q": "Will new questions and topics be added?",

@@ -315,12 +315,36 @@
         "a": "Testi bitirince puanın aynı alan ve seviyeyi (veya aynı alanın açık testini) çözen herkesle sıralanır ve onların yüzde kaçından daha iyi olduğunu görürsün. Yeterli sonuç toplanınca görünür."
       },
       {
+        "q": "Aynı sorular yine gelir mi?",
+        "a": "Gelmemesi için uğraşıyoruz: tarayıcın gördüğün soruları hatırlar, böylece bir soru tekrarlanmadan önce yeni sorular gelir. Seçeneklerin sırası da her testte değişir."
+      },
+      {
+        "q": "Süre bitince ne olur?",
+        "a": "Süre seçtiysen testin üstünde bir sayaç görünür; son dakikada kırmızıya döner ve sesli uyarı verir (sesi kapatabilirsin). Süre bitince test, seçtiğin cevaplarla otomatik gönderilir."
+      },
+      {
         "q": "Sonucumu paylaşabilir veya yazdırabilir miyim?",
         "a": "Evet. Sonuç sayfasında LinkedIn, WhatsApp ve diğerleri için hazır bir görsel ve sonucu tüm soru incelemesiyle yazdırmak için bir buton var. Testten önce adını yazarsan üzerinde görünür; bu isteğe bağlıdır."
       },
       {
+        "q": "“Meydan oku” nedir?",
+        "a": "Bir dakikada oluşturduğun bir yarışma: alanı, seviyeyi, soru sayısını, süreyi ve başlangıç zamanını seçersin, sonra bağlantıyı, yarışma kodunu ya da QR kodunu arkadaşlarına veya ekibine gönderirsin. Herkes aynı soruları cevaplar (her biri farklı sırayla), sıralama önce puana sonra hıza göre anında görünür. Ücretsiz ve üyeliksiz."
+      },
+      {
+        "q": "Bir yarışmaya nasıl katılırım, birden fazla oynayabilir miyim?",
+        "a": "Yarışma bağlantısını aç ya da kodunu “Meydan oku” sayfasına yaz, sonra adını yazıp başla. Her cihazın bir yarışmada tek hakkı var ve sonucuna her cihazdan ulaşmak için kişisel bir kod alırsın. Yarışmayı oluşturan kişi, uygunsuz bir adı sıralamadan gizleyebilir."
+      },
+      {
         "q": "Bir soruda hata buldum, ne yapmalıyım?",
         "a": "Testte ya da sonuç incelemesinde sorunun altındaki \"Hata bildir\"e bas, hatanın türünü seç ve notunu yaz. Her bildirimi inceleyip soruyu düzeltiriz."
+      },
+      {
+        "q": "Siteyi uygulama olarak yükleyebilir miyim?",
+        "a": "Evet. Android ve Chrome'da “Uygulamayı yükle”ye dokun. iPhone'da siteyi Safari'de aç, Paylaş'a ve ardından “Ana Ekrana Ekle”ye dokun. Sonra ana ekranından tek dokunuşla açılır."
+      },
+      {
+        "q": "Hakkımda hangi verileri tutuyorsunuz?",
+        "a": "Hesap yok, e-posta yok ve IP adresi saklamıyoruz. Sonuç sayfası çalışsın diye test sonucunu ve cevaplarını, adını da yalnızca yazarsan saklıyoruz. Yarışmalar ve katılımcıları, bittikten 30 gün sonra silinir."
       },
       {
         "q": "Yeni sorular ve konular eklenecek mi?",
@@ -483,7 +507,7 @@
     "shareSite": "Siteyi paylaş"
   },
   "challenge": {
-    "nav": "Arkadaşlarına meydan oku",
+    "nav": "Meydan oku",
     "badge": "Yeni",
     "title": "Arkadaşlarına meydan oku",
     "intro": "Bir dakikada bir yarışma oluştur ve bağlantıyı arkadaşlarına, sınıf arkadaşlarına ya da ekibine gönder. Herkes aynı soruları cevaplar, sıralama anında görünür.",
